@@ -1,0 +1,9 @@
+.card {
+  text-align: center;
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 12px;
+  background: #e3f2fd;
+  width: 60%;
+  font-family: 'Segoe UI';
+}

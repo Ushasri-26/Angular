@@ -1,0 +1,52 @@
+<div class="form-container">
+  <h2>🌼 FormBuilder Example 🌼</h2>
+
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Name:</label>
+      <input
+        type="text"
+        formControlName="name"
+        placeholder="Enter your name"
+      /><br>
+      <small *ngIf="userForm.get('name')?.touched && userForm.get('name')?.invalid" class="error">
+        <span *ngIf="userForm.get('name')?.errors?.['required']">Name is required!</span>
+        <span *ngIf="userForm.get('name')?.errors?.['minlength']">Minimum 3 characters required!</span>
+      </small>
+    </div><br>
+    <div class="form-group">
+      <label>Email:</label>
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="Enter your email"
+      /><br>
+      <small *ngIf="userForm.get('email')?.touched && userForm.get('email')?.invalid" class="error">
+        <span *ngIf="userForm.get('email')?.errors?.['required']">Email is required!</span>
+        <span *ngIf="userForm.get('email')?.errors?.['email']">Invalid email format!</span>
+      </small>
+    </div><br>
+    <div class="form-group">
+      <label>Age:</label>
+      <input
+        type="number"
+        formControlName="age"
+        placeholder="Enter your age"
+      /><br>
+      <small *ngIf="userForm.get('age')?.touched && userForm.get('age')?.invalid" class="error">
+        <span *ngIf="userForm.get('age')?.errors?.['required']">Age is required!</span>
+        <span *ngIf="userForm.get('age')?.errors?.['min']">Too young! (Min 18)</span>
+        <span *ngIf="userForm.get('age')?.errors?.['max']">Too old! (Max 60)</span>
+      </small>
+    </div><br>
+
+    <button type="submit" [disabled]="userForm.invalid">Submit 💌</button>
+  </form>
+
+  <div *ngIf="submitted" class="output">
+    <h3>🎉 Form Submitted Successfully 🎉</h3>
+    <p><b>Name:</b> {{ userForm.value.name }}</p>
+    <p><b>Email:</b> {{ userForm.value.email }}</p>
+    <p><b>Age:</b> {{ userForm.value.age }}</p>
+  </div>
+</div>

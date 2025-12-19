@@ -1,0 +1,55 @@
+<h2>Reactive Form with Custom Validators</h2>
+
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+  <!-- Name -->
+  <div>
+    <label>Name:</label>
+    <input type="text" formControlName="name">
+    <div *ngIf="(f['name'].touched || submitted) && f['name'].invalid">
+      <small *ngIf="f['name'].errors?.['required']" style="color:red">
+        Name is required.
+      </small>
+      <small *ngIf="f['name'].errors?.['minlength']" style="color:red">
+        Minimum 3 characters required.
+      </small>
+      <small *ngIf="f['name'].errors?.['specialCharNotAllowed']" style="color:red">
+        Special characters are not allowed.
+      </small>
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div>
+    <label>Email:</label>
+    <input type="email" formControlName="email">
+    <div *ngIf="(f['email'].touched || submitted) && f['email'].invalid">
+      <small *ngIf="f['email'].errors?.['required']" style="color:red">
+        Email is required.
+      </small>
+      <small *ngIf="f['email'].errors?.['email']" style="color:red">
+        Enter a valid email.
+      </small>
+    </div>
+  </div>
+
+  <!-- Age -->
+  <div>
+    <label>Age:</label>
+    <input type="number" formControlName="age">
+    <div *ngIf="(f['age'].touched || submitted) && f['age'].invalid">
+      <small *ngIf="f['age'].errors?.['required']" style="color:red">
+        Age is required.
+      </small>
+      <small *ngIf="f['age'].errors?.['ageOutOfRange']" style="color:red">
+        Age must be between 18 and 60.
+      </small>
+    </div>
+  </div>
+
+  <button type="submit">Submit</button>
+</form>
+
+<p *ngIf="submitted && userForm.valid" style="color:green">
+  ✅ Form Submitted Successfully!
+</p>

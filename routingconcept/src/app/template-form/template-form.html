@@ -1,0 +1,65 @@
+<div class="form-container">
+  <h2>🌼 Template Driven Form 🌼</h2>
+  <form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)">
+    <div class="form-group">
+      <label>Name:</label>
+      <input
+        type="text"
+        name="name"
+        ngModel
+        required
+        minlength="3"
+        #name="ngModel"
+        placeholder="Enter your name"
+      /><br>
+      <small *ngIf="name.invalid && name.touched" class="error">
+        <span *ngIf="name.errors?.['required']">Name is required!</span>
+        <span *ngIf="name.errors?.['minlength']">Minimum 3 characters!</span>
+      </small>
+    </div><br>
+    <div class="form-group">
+      <label>Email:</label>
+      <input
+        type="email"
+        name="email"
+        ngModel
+        required
+        email
+        #email="ngModel"
+        placeholder="Enter your email"
+      /><br>
+      <small *ngIf="email.invalid && email.touched" class="error">
+        <span *ngIf="email.errors?.['required']">Email is required!</span>
+        <span *ngIf="email.errors?.['email']">Invalid email format!</span>
+      </small>
+    </div><br>
+    <div class="form-group">
+      <label>Age:</label>
+      <input
+        type="number"
+        name="age"
+        ngModel
+        required
+        min="18"
+        max="60"
+        #age="ngModel"
+        placeholder="Enter your age"
+      /><br>
+      <small *ngIf="age.invalid && age.touched" class="error">
+        <span *ngIf="age.errors?.['required']">Age is required!</span>
+        <span *ngIf="age.errors?.['min']">Too young! (Min 18)</span>
+        <span *ngIf="age.errors?.['max']">Too old! (Max 60)</span>
+      </small>
+    </div><br>
+    <button type="submit" [disabled]="myForm.invalid">
+      Submit 
+    </button>
+  </form>
+
+  <div *ngIf="submitted" class="output">
+    <h3>🎉 Form Submitted Successfully 🎉</h3>
+    <p><b>Name:</b> {{ user.name }}</p>
+    <p><b>Email:</b> {{ user.email }}</p>
+    <p><b>Age:</b> {{ user.age }}</p>
+  </div>
+</div>

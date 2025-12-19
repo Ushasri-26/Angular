@@ -1,0 +1,7 @@
+<h3>Students List</h3>
+<ul>
+  <li *ngFor="let s of students">
+    {{ s.name }} - {{ s.course }}
+    <button (click)="viewDetails(s.id)">View Details</button>
+  </li>
+</ul>

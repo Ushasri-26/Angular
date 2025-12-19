@@ -1,0 +1,27 @@
+<h2>Form Array</h2>
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+  <label>Name:</label><br>
+  <input formControlName="name" /><br />
+
+  <label>Email:</label><br>
+  <input formControlName="email" /><br />
+
+  <label>Age:</label><br>
+  <input type="number" formControlName="age" /><br />
+
+  <h3>Skills:</h3>
+  <div formArrayName="skills">
+    <div *ngFor="let skill of skills.controls; let i = index">
+      <input [formControlName]="i" placeholder="Enter skill" />
+      <button type="button" (click)="removeSkill(i)">Remove</button>
+    </div><br>
+    <button type="button" (click)="addSkill()">+ Add Skill</button>
+  </div><br>
+
+  <button type="submit" [disabled]="userForm.invalid">Submit</button>
+</form>
+
+<div *ngIf="submitted">
+  <h3>Form Submitted!</h3>
+  <pre>{{ userForm.value | json }}</pre>
+</div>

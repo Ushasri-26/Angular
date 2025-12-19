@@ -1,0 +1,8 @@
+.card {
+  text-align: center;
+  background: #fce4ec;
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 12px;
+  width: 60%;
+}

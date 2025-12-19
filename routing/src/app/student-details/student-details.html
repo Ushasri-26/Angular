@@ -1,0 +1,7 @@
+<h3>Student Details</h3>
+<p *ngIf="student">
+  <b>ID:</b> {{student.id}} <br>
+  <b>Name:</b> {{student.name}} <br>
+  <b>Course:</b> {{student.course}}
+</p>
+<p *ngIf="!student">Student not found!</p>
